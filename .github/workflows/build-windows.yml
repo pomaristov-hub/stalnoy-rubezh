@@ -1,0 +1,44 @@
+name: Собрать игру для Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-windows.yml"
+      - "index.html"
+      - "main.cjs"
+      - "package.json"
+      - "package-lock.json"
+      - "server.js"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Получить исходный код
+        uses: actions/checkout@v4
+
+      - name: Настроить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Установить зависимости
+        run: npm ci
+
+      - name: Собрать EXE
+        run: npm run build:win
+
+      - name: Опубликовать EXE как артефакт сборки
+        uses: actions/upload-artifact@v4
+        with:
+          name: Stalnoy-Rubezh-Windows-x64
+          path: dist/Stalnoy-Rubezh-1.0.0-portable.exe
+          if-no-files-found: error
+          retention-days: 30

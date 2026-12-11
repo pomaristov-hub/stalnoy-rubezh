@@ -1,0 +1,44 @@
+{
+  "name": "stalnoy-rubezh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Изометрическая танковая игра для Windows",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "node server.js",
+    "desktop": "electron .",
+    "build:win": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "ru.stalnoyrubezh.game",
+    "productName": "Стальной рубеж",
+    "asar": true,
+    "compression": "store",
+    "files": [
+      "index.html",
+      "server.js",
+      "main.cjs",
+      "package.json",
+      "node_modules/ws/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Stalnoy-Rubezh-${version}-portable.${ext}"
+    }
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
